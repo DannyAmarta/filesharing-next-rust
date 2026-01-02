@@ -1,5 +1,9 @@
+use chrono::Duration;
 use serde::{Serialize, Deserialize};
-use jsonwebtoken::{encode, decode, Header, Algorithm, Validation, EncodingKey, DecodingKey};
+use jsonwebtoken::{encode, decode, Header, Validation, EncodingKey, DecodingKey};
+use jsonwebtoken::errors::ErrorKind;
+use sqlx::types::chrono::Utc;
+use crate::error::{HttpError, ErrorMessage};
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct TokenClaims{
@@ -13,7 +17,7 @@ pub fn create_token(
     expires_in_seconds: i64
 ) -> Result<String, jsonwebtoken::errors::Error>{
     if user_id.is_empty(){
-        return Err(jsonwebtoken::ErrorKind::InvalidSubject.into());
+        return Err(ErrorKind::InvalidSubject.into());
     }
     let now = Utc::now();
     let iat = now.timestamp() as usize;
@@ -25,7 +29,7 @@ pub fn create_token(
     };
     encode(
         &Header::default(),
-        &claims,
+        &claim,
         &EncodingKey::from_secret(secret),
     )
 }
@@ -41,6 +45,6 @@ pub fn decode_token<T: Into<String>>(
     );
     match decode{
         Ok(token) => Ok(token.claims.sub),
-        Err(_) => Err(HttpError::unauthorized(ErrorMessage::InvalidToken.to_stirng()))
+        Err(_) => Err(HttpError::unauthorized(ErrorMessage::InvalidToken.to_string()))
     }
 }
