@@ -40,7 +40,7 @@ pub fn compare(password: &str, hashed_password: &str) -> Result<bool, ErrorMessa
     }
 
     let parsed_hash = PasswordHash::new(hashed_password)
-        .map_err(|_| ErrorMessage::EmptyPassword)?;
+        .map_err(|_| ErrorMessage::InvalidHashFormat)?;
 
     let hash_password = Argon2::default()
         .verify_password(password.as_bytes(), &parsed_hash)

@@ -1,16 +1,15 @@
 use std::sync::Arc;
 
-use axum::{Extension, Json, Router, http::{HeaderMap, StatusCode, header, response}, response::IntoResponse, routing::post};
+use axum::{http::{header, HeaderMap, StatusCode}, response::IntoResponse, routing::post, Extension, Json, Router};
 use axum_extra::extract::cookie::Cookie;
-use jsonwebtoken::Header;
 use validator::Validate;
 
 use crate::{db::UserExt, dtos::{LoginUserDto, RegisterUserDto, Response, UserLoginResponseDto}, error::{ErrorMessage, HttpError}, utils::{keys::generate_key, password, token}, AppState};
 
-pub fn auth_header() -> Router{
+pub fn auth_handler() -> Router{
     Router::new()
-        .route("register/", post(register))
-        .route("login/", post(login))
+        .route("/register", post(register))
+        .route("/login", post(login))
 }
 
 pub async fn register(

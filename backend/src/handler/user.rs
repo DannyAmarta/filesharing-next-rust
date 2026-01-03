@@ -3,7 +3,7 @@ use std::sync::Arc;
 use axum::{extract::Query, response::IntoResponse, routing::{get, put}, Extension, Json, Router};
 use validator::Validate;
 
-use crate::{AppState, db::UserExt, dtos::{EmailListResponseDto, FilterEmailDto, FilterUserDto, NameUpdateDto, Response, SearchQueryByEmailDTO, UserData, UserPasswordUpdateDto, UserResponseDto}, error::{ErrorMessage, HttpError}, handler::user, middleware::JWTAuthMiddeware, utils::password};
+use crate::{db::UserExt, dtos::{EmailListResponseDto, FilterEmailDto, FilterUserDto, NameUpdateDto, Response, SearchQueryByEmailDTO, UserData, UserPasswordUpdateDto, UserResponseDto}, error::{ErrorMessage, HttpError}, middleware::JWTAuthMiddeware, utils::password, AppState};
 
 pub fn users_handler() -> Router {
     Router::new()
